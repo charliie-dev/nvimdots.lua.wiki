@@ -1,6 +1,6 @@
 Welcome to the CharlesChiuGit's nvimdots wiki!
 
-## Use directly
+## Prerequisites
 
 Follow [Prerequisite](https://github.com/CharlesChiuGit/nvimdots/wiki/Prerequisite) to install required packages.
 
