@@ -14,7 +14,7 @@ sudo sh php_compile_fix.sh
 
 I install most things in `~/tools`, don't forget to add path to your `$PATH` in your `.bashrc`. For example: `export PATH="$PATH:$HOME/tools/nvim/bin"`. Or just copy my [.bashrc](https://github.com/CharlesChiuGit/dotfiles/blob/main/Bash/.bashrc).
 
-NOTE: Currently I run nvim on Ubuntu22.04(WSL), if there's any problem with other linux disros or macOS, please file an [issue](https://github.com/CharlesChiuGit/nvimdots/issues) or a [discussion post](https://github.com/CharlesChiuGit/nvimdots/discussions).
+NOTE: Currently I run nvim on Ubuntu22.04(WSL), if there's any problem with macOS or other linux disros, please file an [issue](https://github.com/CharlesChiuGit/nvimdots/issues) or a [discussion post](https://github.com/CharlesChiuGit/nvimdots/discussions).
 
 ## SSH key configuration for github
 
