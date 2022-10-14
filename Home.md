@@ -14,7 +14,7 @@ Lists of installed [Plugins]().
 
 ## Default keymaps
 
-Brief intro [keymaps]().
+Brief intro of core [Keymaps]().
 
 ## FAQ
 
