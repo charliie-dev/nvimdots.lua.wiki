@@ -1,22 +1,22 @@
 Welcome to the CharlesChiuGit's nvimdots wiki!
 
-## Prerequisites
+## 🎩 Suit up!
 
-Follow [Prerequisite](https://github.com/CharlesChiuGit/nvimdots/wiki/Prerequisite) to install required packages.
+Follow [Prerequisite](https://github.com/CharlesChiuGit/nvimdots/wiki/Prerequisite) to install required packages and get yourself a cup of coffer ☕.
 
-## Custom Usage
+## 🧑‍🍳 Cook it!
 
 Follow [Usage](https://github.com/CharlesChiuGit/nvimdots/wiki/Usage) to spice it into your own flavor.
 
-## Installed Plugins
+## 🛠️ Toolbox
 
-Lists of installed [Plugins](https://github.com/CharlesChiuGit/nvimdots/wiki/Plugins).
+Lists of [Installed Plugins](https://github.com/CharlesChiuGit/nvimdots/wiki/Plugins).
 
-## Default Keymaps
+## 🗝️🗺️
 
-Brief intro of core [Keymaps](https://github.com/CharlesChiuGit/nvimdots/wiki/Keymaps).
+Brief intro of [Core Keymaps](https://github.com/CharlesChiuGit/nvimdots/wiki/Keymaps).
 
-## FAQ
+## 🤔 FAQ
 
 Check [FAQ](https://github.com/CharlesChiuGit/nvimdots/wiki/FAQ) for more.
 
