@@ -20,4 +20,4 @@ Brief intro of core [Keymaps](https://github.com/CharlesChiuGit/nvimdots/wiki/Ke
 
 Check [FAQ](https://github.com/CharlesChiuGit/nvimdots/wiki/FAQ) for more.
 
-Have fun!
+Have fun! 😎
