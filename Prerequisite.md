@@ -53,4 +53,30 @@ Ruby support
 ```bash
 gem install neovim
 ```
+## Plugin dependency
+
+##### C/Cpp/Rust debugger
+```sh
+sudo apt install lldb
+```
+
+##### Latex packages
+```sh
+sudo apt install latexmk texlive-fonts-extra texlive-fonts-recommended texlive-latex-extra --no-install-recommends
+```
+
+##### [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim)
+```sh
+npm install tslib --location=gloabal
+```
+
+##### [sqlite.lua](https://github.com/kkharji/sqlite.lu)
+```sh
+sudo apt install sqlite3 libsqlite3-dev
+luarocks install sqlite
+luarocks install luv
+```
+
+
+
 
