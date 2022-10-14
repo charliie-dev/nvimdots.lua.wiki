@@ -8,7 +8,7 @@ bash language_managers_linux.sh
 bash utility_linux.sh
 bash nvim_setup_linux.sh
 
-# If somethings goes wrong with install PHP
+# If somethings goes wrong with installing PHP
 sudo sh php_compile_fix.sh
 ```
 
