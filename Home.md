@@ -2,7 +2,7 @@ Welcome to the CharlesChiuGit's nvimdots wiki!
 
 ## 🎩 Suit up!
 
-Follow [Prerequisite](https://github.com/CharlesChiuGit/nvimdots/wiki/Prerequisite) to install required packages and get yourself a cup of coffer ☕.
+Follow [Prerequisite](https://github.com/CharlesChiuGit/nvimdots/wiki/Prerequisite) to install required packages and get yourself a cup of coffee ☕.
 
 ## 🧑‍🍳 Cook it!
 
