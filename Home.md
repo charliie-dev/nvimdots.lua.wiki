@@ -6,18 +6,18 @@ Follow [Prerequisite]() to install required packages.
 
 ## Custom usage
 
-Follow [Usage]() to spice it into your own flavor.
+Follow [Usage](https://github.com/CharlesChiuGit/nvimdots/wiki/Usage) to spice it into your own flavor.
 
 ## Installed Plugins
 
-Lists of installed [Plugins]().
+Lists of installed [Plugins](https://github.com/CharlesChiuGit/nvimdots/wiki/Plugins).
 
 ## Default keymaps
 
-Brief intro of core [Keymaps]().
+Brief intro of core [Keymaps](https://github.com/CharlesChiuGit/nvimdots/wiki/Keymaps).
 
 ## FAQ
 
-Check [FAQ]() for more.
+Check [FAQ](https://github.com/CharlesChiuGit/nvimdots/wiki/FAQ) for more.
 
 Have fun!
