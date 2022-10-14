@@ -1,9 +1,32 @@
+## TL;DR
+Here's some [bash scripts](https://github.com/CharlesChiuGit/dotfiles/tree/main/install_scripts) I wrote to install all the things you need for this nvim config, including **languages**, **packages**, **cli tools**, etc. 
+
+For `Ubuntu` users, run the scripts in following order:
+```sh
+sudo sh apt_install_linux.sh
+bash language_managers_linux.sh
+bash utility_linux.sh
+bash nvim_setup_linux.sh
+
+# If somethings goes wrong with install PHP
+sudo sh php_compile_fix.sh
+```
+
+I install all things in `~/tools`, don't forget to add path to your `$PATH` in your `.bashrc`. For example: `export PATH="$PATH:$HOME/tools/nvim/bin"`. Or just copy my [.bashrc](https://github.com/CharlesChiuGit/dotfiles/blob/main/Bash/.bashrc).
+
+## SSH key configuration for github
+
+1. [Add your ssh key to github account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
+2. Configure your ssh key, add follow content to `~/.ssh/config`
+```
+Host github
+    Hostname github.com
+    User git
+    IdentityFile ~/.ssh/id_rsa.pub # your SSH public key file
+```
+
+
 ## Neovim Providers
-
-### TL;DR
-Here's a [script](https://github.com/CharlesChiuGit/dotfiles/blob/d35ca13a4a2b1e7b5afc9e051eeb1905cbaacb44/install_scripts/nvim_setup_linux.sh#L74-L129) I wrote to install all the things you need for this nvim config. I install all things in `~/tools`, don't forget to add path to your `$PATH` in your `.bashrc`. For example: `export PATH="$PATH:$HOME/tools/nvim/bin"`
-
-[Offical doc](https://neovim.io/doc/user/provider.html)
 
 Python support:
 ```bash
