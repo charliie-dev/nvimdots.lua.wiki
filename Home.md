@@ -4,7 +4,7 @@ Welcome to the CharlesChiuGit's nvimdots wiki!
 
 Follow [Prerequisite](https://github.com/CharlesChiuGit/nvimdots/wiki/Prerequisite) to install required packages.
 
-## Custom usage
+## Custom Usage
 
 Follow [Usage](https://github.com/CharlesChiuGit/nvimdots/wiki/Usage) to spice it into your own flavor.
 
@@ -12,7 +12,7 @@ Follow [Usage](https://github.com/CharlesChiuGit/nvimdots/wiki/Usage) to spice i
 
 Lists of installed [Plugins](https://github.com/CharlesChiuGit/nvimdots/wiki/Plugins).
 
-## Default keymaps
+## Default Keymaps
 
 Brief intro of core [Keymaps](https://github.com/CharlesChiuGit/nvimdots/wiki/Keymaps).
 
