@@ -2,7 +2,7 @@ Welcome to the CharlesChiuGit's nvimdots wiki!
 
 ## Use directly
 
-Follow [Prerequisite]() to install required packages.
+Follow [Prerequisite](https://github.com/CharlesChiuGit/nvimdots/wiki/Prerequisite) to install required packages.
 
 ## Custom usage
 
