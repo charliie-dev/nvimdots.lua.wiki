@@ -53,3 +53,12 @@ printf "\x1b[58:2::255:0:0m\x1b[4:1msingle\x1b[4:2mdouble\x1b[4:3mcurly\x1b[4:4m
 ```
 Results:
 
+## Check special characters in `Tmux`:
+
+Check your env variable of `$TERM` via: `echo $TERM`.
+
+In some terminals like **Alacritty**, `$TERM` should be `alacritty`. If it's **Kitty**, it will be `xterm-kitty`.
+
+Most of the time it should be `xterm-256color` or `tmux-256color`. If it's `screen-256color`, then most of the special characters won't display properly.
+
+Recommendation: add this alias to your `.bashrc/.zshrc`: `alias tmux="TERM=tmux-256color /path/to/tmux -f ~/path/to/tmux.conf"`
