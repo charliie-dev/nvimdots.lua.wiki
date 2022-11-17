@@ -31,6 +31,11 @@ export EDITOR='nvim'
 
 ## Check special characters in terminal emulators
 
+Check your value of `$TERM` via: `echo $TERM`.
+
+In some terminal emulators like **Alacritty**, `$TERM` should be `alacritty`. If it's **Kitty**, it will be `xterm-kitty`.
+※ NOTE: Some terminal emulators like **Alacritty**, only have full special character support on `macOS/Linux`. If you run it on `Windows`, it might have some issues, [ref](https://github.com/alacritty/alacritty/issues/6180).
+
 - **Strikethrough**:
 ```sh
 printf "\e[9mstrikethrough\e[0m"
@@ -55,11 +60,21 @@ Results:
 
 ## Check special characters in `Tmux`:
 
-Check your env variable of `$TERM` via: `echo $TERM`.
-
-In some terminal emulators like **Alacritty**, `$TERM` should be `alacritty`. If it's **Kitty**, it will be `xterm-kitty`.
-※ NOTE: Some terminal emulators like **Alacritty**, only have full special character support on `macOS/Linux`. If you run it on `Windows`, it might have some issues, [ref](https://github.com/alacritty/alacritty/issues/6180).
+Check your value of `$TERM` via: `echo $TERM`.
 
 Most of the time it should be `xterm-256color` or `tmux-256color`. If it's `screen-256color`, then most of the special characters won't display properly.
 
 Recommendation: add this alias to your `.bashrc/.zshrc`: `alias tmux="TERM=tmux-256color /path/to/tmux -f ~/path/to/tmux.conf"`
+
+Also add below lines to your `tmux.conf`:
+```sh
+# Set true color
+set -g default-terminal "tmux-256color"
+set -sa terminal-overrides ",*-256col*:RGB"
+
+# Strikethrough & Undercurl
+set -as terminal-overrides ',xterm*:smxx=\E[9m' # strikethrough
+set -as terminal-overrides ',*:Smulx=\E[4::%p1%dm'  # undercurl support
+set -as terminal-overrides ',*:Setulc=\E[58::2::%p1%{65536}%/%d::%p1%{256}%/%{255}%&%d::%p1%{255}%&%d%;m'  # undercurl colours - needs tmux-3.0
+```
+
