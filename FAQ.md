@@ -58,7 +58,7 @@ Results:
 Check your env variable of `$TERM` via: `echo $TERM`.
 
 In some terminal emulators like **Alacritty**, `$TERM` should be `alacritty`. If it's **Kitty**, it will be `xterm-kitty`.
-※ NOTE: Some terminal emulators like **Alacritty**, only have full special characters support on `macOS/Linux`. If you run it on `Windows`, it might have some issues, [ref](https://github.com/alacritty/alacritty/issues/6180).
+※ NOTE: Some terminal emulators like **Alacritty**, only have full special character support on `macOS/Linux`. If you run it on `Windows`, it might have some issues, [ref](https://github.com/alacritty/alacritty/issues/6180).
 
 Most of the time it should be `xterm-256color` or `tmux-256color`. If it's `screen-256color`, then most of the special characters won't display properly.
 
