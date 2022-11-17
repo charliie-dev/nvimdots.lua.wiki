@@ -29,7 +29,7 @@ export EDITOR='nvim'
 ```
 ※ NOTE: However, some special interfaces, like `view` for `nvim -R`, are not supported. See [neovim/#1646](https://github.com/neovim/neovim/issues/1646) & [neovim/#2008](https://github.com/neovim/neovim/pull/2008) for more info.
 
-## Check special characters in terminals
+## Check special characters in terminal emulators
 
 - **Strikethrough**:
 ```sh
@@ -57,7 +57,8 @@ Results:
 
 Check your env variable of `$TERM` via: `echo $TERM`.
 
-In some terminals like **Alacritty**, `$TERM` should be `alacritty`. If it's **Kitty**, it will be `xterm-kitty`.
+In some terminal emulators like **Alacritty**, `$TERM` should be `alacritty`. If it's **Kitty**, it will be `xterm-kitty`.
+※ NOTE: Some terminal emulators like **Alacritty**, only have full special characters support on `macOS/Linux`. If you run it on `Windows`, it might have some issues, [ref](https://github.com/alacritty/alacritty/issues/6180).
 
 Most of the time it should be `xterm-256color` or `tmux-256color`. If it's `screen-256color`, then most of the special characters won't display properly.
 
