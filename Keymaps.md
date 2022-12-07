@@ -2,6 +2,8 @@ In the following keybings, `<leader>` key is set to `,`(comma) character, define
 
 The following keymaps are define in [mapping.lua](https://github.com/CharlesChiuGit/nvimdots.lua/blob/main/lua/core/mapping.lua)
 
+Plugin-related keymaps are define in [keymap/init.lua](https://github.com/CharlesChiuGit/nvimdots.lua/blob/main/lua/keymap/init.lua)
+
 | Shortcut             | Mode                                  | Description                                       |
 |----------------------|---------------------------------------|---------------------------------------------------|
 | `<Ctrl>s`            | Normal/Insert                         | Save file                                         |
