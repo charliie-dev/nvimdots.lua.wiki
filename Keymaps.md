@@ -4,7 +4,6 @@ The following keymaps are define in [mapping.lua](https://github.com/CharlesChiu
 
 | Shortcut             | Mode                                  | Description                                       |
 |----------------------|---------------------------------------|---------------------------------------------------|
-| `jk`                 | Normal/Insert/Command/Terminal        | Escape with `jk`                                  |
 | `<Ctrl>s`            | Normal/Insert                         | Save file                                         |
 | `<Ctrl>o`            | Normal                                | Source/Reload current file                        |
 | `<Ctrl> + {h,j,k,l}` | Normal                                | Move to splits windows                            |
