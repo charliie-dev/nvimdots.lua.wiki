@@ -15,5 +15,5 @@ Plugin-related keymaps are define in [keymap/init.lua](https://github.com/Charle
 | `pt`                 | Normal                                | :PackerStatus                                     |
 | `<leader>f`          | Normal                                | :lua vim.lsp.buf.format({ async = true }          |
 | `<leader>cb`         | Normal                                | Cursor indication                                 |
-| J`                   | Visual                                | Move selected lines **Down** with auto-indent     |
+| J                    | Visual                                | Move selected lines **Down** with auto-indent     |
 | K                    | Visual                                | Move selected lines **Up** with auto-indent       |
