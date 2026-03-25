@@ -1,245 +1,316 @@
 The `<leader>` key is set to `,` (comma), defined in `lua/core/init.lua`.
 
-Keymaps are organized by category in `lua/keymap/`. Plugin keymaps use native `vim.keymap.set`. Press `<leader>` and wait for [which-key.nvim](https://github.com/folke/which-key.nvim) to show available bindings.
+Keymaps are organized by **semantic category** in `lua/keymap/`, each file owning a distinct domain. Press `<leader>` and wait for [which-key.nvim](https://github.com/folke/which-key.nvim) to show available bindings.
 
-## General
+| File | Category | Scope |
+|------|----------|-------|
+| `init.lua` | package | lazy.nvim keymaps + requires all other files |
+| `viewport.lua` | buffer, window, tab | Viewport management |
+| `edit.lua` | edit, session | Editing, motion, text objects, search & replace, session |
+| `lsp.lua` | lsp, formatter | LSP keymaps (buffer-attached), trouble diagnostics, formatter |
+| `git.lua` | git | Gitsigns (buffer-attached), diffview, git picker |
+| `fuzzy.lua` | find | snacks.nvim picker |
+| `debug.lua` | debug | DAP |
+| `terminal.lua` | terminal | Terminals, TUI tools (lazygit, btop, yazi) |
+| `tool.lua` | tool | Overseer, sniprun, sidebar, markview |
+| `helpers.lua` | -- | Shared utility functions |
+
+---
+
+## Package (`init.lua`)
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `<C-s>` | Normal/Insert | Save file |
-| `<C-q>` | Normal/Insert | Save and quit |
-| `<A-S-q>` | Normal | Force quit |
-| `<Esc>` | Normal | Clear search highlight |
-| `<C-a>` | Normal/Visual | Select all |
-| `<S-Tab>` | Normal | Toggle code fold |
-| `<leader>o` | Normal | Toggle spell check |
-| `Y` | Normal | Yank text to EOL |
-| `D` | Normal | Delete text to EOL |
-| `J` | Normal | Join next line (cursor stays) |
-| `n` / `N` | Normal | Next / Prev search result (centered) |
-| `+` / `-` | Normal | Increment / Decrement |
-| `J` | Visual | Move selected lines down |
-| `K` | Visual | Move selected lines up |
-| `<` / `>` | Visual | Decrease/Increase indent (stays in visual) |
+| `<leader>ph` | n | Show lazy.nvim |
+| `<leader>ps` | n | Sync |
+| `<leader>pu` | n | Update |
+| `<leader>pi` | n | Install |
+| `<leader>pl` | n | Log |
+| `<leader>pc` | n | Check |
+| `<leader>pd` | n | Debug |
+| `<leader>pp` | n | Profile |
+| `<leader>pr` | n | Restore |
+| `<leader>px` | n | Clean |
+
+---
+
+## Viewport (`viewport.lua`)
+
+Buffer, window, and tab management.
+
+### Buffer
+
+| Shortcut | Mode | Description |
+|----------|------|-------------|
+| `<leader>bn` | n | New buffer |
+| `<A-q>` | n | Close current buffer |
+| `<A-i>` / `<A-o>` | n | Next / Prev buffer |
+| `<A-S-i>` / `<A-S-o>` | n | Move buffer right / left |
+| `<A-1>` to `<A-9>` | n | Go to buffer 1-9 |
+| `<leader>be` | n | Sort buffers by extension |
+| `<leader>bd` | n | Sort buffers by directory |
+
+### Tab
+
+| Shortcut | Mode | Description |
+|----------|------|-------------|
+| `tn` | n | New tab |
+| `tk` / `tj` | n | Next / Prev tab |
+| `to` | n | Only keep current tab |
+
+### Window
+
+| Shortcut | Mode | Description |
+|----------|------|-------------|
+| `<C-h/j/k/l>` | n | Focus split (smart-splits) |
+| `<A-h/j/k/l>` | n | Resize split (smart-splits) |
+| `<leader>Wh/j/k/l` | n | Swap window position |
+| `<C-w>h/j/k/l` | t | Focus split from terminal |
+
+---
+
+## Edit (`edit.lua`)
+
+Editing, motion, text objects, search & replace, and session management.
+
+### Save & Quit
+
+| Shortcut | Mode | Description |
+|----------|------|-------------|
+| `<C-s>` | n/i | Save file |
+| `<C-q>` | n/i | Save and quit |
+| `<A-S-q>` | n | Force quit |
+| `<A-s>` | n | Save file using sudo (suda.vim) |
+
+### General Editing
+
+| Shortcut | Mode | Description |
+|----------|------|-------------|
+| `Y` | n | Yank text to EOL |
+| `D` | n | Delete text to EOL |
+| `J` | n | Join next line (cursor stays) |
+| `n` / `N` | n | Next / Prev search result (centered) |
+| `<Esc>` | n | Clear search highlight |
+| `<S-Tab>` | n | Toggle code fold |
+| `+` / `-` | n | Increment / Decrement |
+| `<leader>=` / `<leader>-` | n/v | Increment / Decrement (dial.nvim) |
+| `<C-a>` | n/x | Select all |
+| `<leader><leader>x` | n | chmod +x current file |
 
 ### Insert Mode
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `<C-b>` | Insert | Move cursor left |
-| `<C-a>` | Insert | Move cursor to line start |
-| `<C-u>` | Insert | Delete previous block |
+| `<C-u>` | i | Delete previous block |
+| `<C-b>` | i | Move cursor left |
+| `<C-a>` | i | Move cursor to line start |
 
 ### Command Mode
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `<C-b>` / `<C-f>` | Command | Left / Right |
-| `<C-a>` / `<C-e>` | Command | Home / End |
-| `<C-d>` / `<C-h>` | Command | Delete / Backspace |
-| `<C-t>` | Command | Complete current file path |
+| `<C-b>` / `<C-f>` | c | Left / Right |
+| `<C-a>` / `<C-e>` | c | Home / End |
+| `<C-d>` / `<C-h>` | c | Delete / Backspace |
+| `<C-t>` | c | Complete current file path |
 
-## Window & Buffer Navigation
-
-| Shortcut | Mode | Description |
-|----------|------|-------------|
-| `<C-h/j/k/l>` | Normal | Focus split (smart-splits) |
-| `<A-h/j/k/l>` | Normal | Resize split (smart-splits) |
-| `<leader>Wh/j/k/l` | Normal | Swap window position |
-| `<A-i>` / `<A-o>` | Normal | Next / Prev buffer |
-| `<A-S-i>` / `<A-S-o>` | Normal | Move buffer right / left |
-| `<A-1>` to `<A-9>` | Normal | Go to buffer 1-9 |
-| `<A-q>` | Normal | Close current buffer |
-| `<leader>bn` | Normal | New buffer |
-| `<leader>be` | Normal | Sort buffers by extension |
-| `<leader>bd` | Normal | Sort buffers by directory |
-| `tn` / `tk` / `tj` / `to` | Normal | Tab: new / next / prev / only |
-
-## Picker (snacks.picker)
+### Visual Mode
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `<C-p>` | Normal | Command panel |
-| `<leader>ff` | Normal | Find files (smart) |
-| `<leader>fb` | Normal | Find buffers |
-| `<leader>fp` | Normal | Live grep |
-| `<leader>fs` | Visual | Grep visual selection |
-| `<leader>fr` | Normal | Resume last search |
-| `<leader>fgb` | Normal | Git branches |
-| `<leader>fgc` | Normal | Git commits |
-| `<leader>fgs` | Normal | Git status |
-| `<leader>fgS` | Normal | Git search log content |
-| `<leader>fgd` | Normal | Git diff current file |
-| `<leader>fds` | Normal | Find sessions |
-| `<leader>fdp` | Normal | Find projects |
-| `<leader>fmc` | Normal | Colorschemes |
-| `<leader>fmu` | Normal | Undo history |
+| `J` / `K` | v | Move selected lines down / up |
+| `<` / `>` | v | Decrease / Increase indent (stays in visual) |
 
-## LSP
-
-These keymaps are only active in buffers with LSP attached. Defined in `lua/keymap/completion.lua`.
+### Flash (Motion)
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `K` | Normal | Hover doc (Lspsaga) |
-| `gd` | Normal | Peek definition (Lspsaga) |
-| `gD` | Normal | Go to definition (Lspsaga) |
-| `gDC` | Normal | Go to declaration |
-| `gT` | Normal | Go to type definition |
-| `gh` | Normal | Show references (snacks.picker) |
-| `gm` | Normal | Show implementations (snacks.picker) |
-| `gs` | Normal | Signature help |
-| `gra` | Normal/Visual | Code action (Lspsaga) |
-| `grn` | Normal | Rename in file (Lspsaga) |
-| `grN` | Normal | Rename in project (Lspsaga) |
-| `g[` / `g]` | Normal | Prev / Next diagnostic |
-| `go` | Normal | Toggle symbol outline (Trouble) |
-| `gto` | Normal | Document symbols (snacks.picker) |
-| `gci` / `gco` | Normal | Incoming / Outgoing calls |
-| `<leader>li` | Normal | LSP info |
-| `<leader>lr` | Normal | LSP restart |
-| `<leader>lx` | Normal | Line diagnostics |
-| `<leader>lv` | Normal | Toggle virtual lines |
-| `<leader>lh` | Normal | Toggle inlay hints |
-| `<A-f>` | Normal | Toggle format on save |
-| `<A-S-f>` | Normal | Format buffer manually |
+| `s` | n/x/o | Flash jump |
+| `S` | n/x/o | Flash treesitter |
+| `r` | o | Flash remote |
+| `R` | o/x | Flash treesitter search |
+| `<C-s>` | c | Toggle Flash in command-line search |
 
-## Diagnostics (Trouble)
+### Search & Replace (grug-far)
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `gt` | Normal | Toggle trouble list |
-| `<leader>lw` | Normal | Workspace diagnostics |
-| `<leader>lp` | Normal | Project diagnostics |
-| `<leader>ld` | Normal | Document diagnostics |
+| `<leader>Ss` | n | Open search & replace panel |
+| `<leader>Sp` | n/v | Search & replace current word (project) |
+| `<leader>Sf` | n | Search & replace current word (file) |
 
-## Git
-
-| Shortcut | Mode | Description |
-|----------|------|-------------|
-| `<leader>gG` | Normal | Open git-fugitive |
-| `gps` / `gpl` | Normal | Git push / pull |
-| `<leader>gd` / `<leader>gD` | Normal | Open / Close diffview |
-| `lg` | Normal | Toggle lazygit |
-| `]g` / `[g` | Normal | Next / Prev git hunk |
-| `<leader>gs` | Normal/Visual | Stage hunk |
-| `<leader>gr` | Normal/Visual | Reset hunk |
-| `<leader>gR` | Normal | Reset buffer |
-| `<leader>gp` | Normal | Preview hunk |
-| `<leader>gb` | Normal | Blame line |
-| `ih` | Visual/Operator | Select git hunk (text object) |
-
-## Terminal
+### Treesitter Text Objects
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `<C-\>` | Normal/Insert/Terminal | Toggle horizontal terminal |
-| `<A-d>` | Normal/Insert/Terminal | Toggle floating terminal |
-| `<Esc><Esc>` | Terminal | Exit terminal mode |
-| `bt` | Normal | Toggle btop |
-| `lzd` | Normal | Toggle lazydocker |
-| `nvsmi` | Normal | Toggle nvidia-smi |
-| `yz` | Normal | Toggle yazi |
+| `af` / `if` | x/o | Select function outer / inner |
+| `ac` / `ic` | x/o | Select class outer / inner |
+| `<leader>a` / `<leader>A` | n | Swap parameter forward / backward |
+| `][` / `]]` | n/x/o | Next function start / end |
+| `[[` / `[]` | n/x/o | Prev function start / end |
+| `]m` / `]M` | n/x/o | Next class start / end |
+| `[m` / `[M` | n/x/o | Prev class start / end |
+| `;` | n/x/o | Repeat last move |
 
-## Session
-
-| Shortcut | Mode | Description |
-|----------|------|-------------|
-| `<leader>ss` | Normal | Save session |
-| `<leader>sl` | Normal | Load session |
-| `<leader>sd` | Normal | Delete session |
-
-## Search & Replace
+### Session (persisted.nvim)
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `<leader>Ss` | Normal | Open search & replace panel |
-| `<leader>Sp` | Normal/Visual | Search & replace current word (project) |
-| `<leader>Sf` | Normal | Search & replace current word (file) |
+| `<leader>ss` | n | Save session |
+| `<leader>sl` | n | Load session |
+| `<leader>sd` | n | Delete session |
 
-## Flash (Motion)
+---
 
-| Shortcut | Mode | Description |
-|----------|------|-------------|
-| `s` | Normal/Visual/Operator | Flash jump |
-| `S` | Normal/Visual/Operator | Flash treesitter |
-| `r` | Operator | Flash remote |
-| `R` | Operator/Visual | Flash treesitter search |
-| `<C-s>` | Command | Toggle Flash in command-line search |
+## LSP (`lsp.lua`)
 
-## Treesitter Text Objects
+LSP keymaps inside `M.lsp(buf)` are **only active in buffers with LSP attached**. Trouble and formatter keymaps are always available.
+
+### Diagnostics (trouble.nvim)
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `af` / `if` | Visual/Operator | Select function outer/inner |
-| `ac` / `ic` | Visual/Operator | Select class outer/inner |
-| `<leader>a` | Normal | Swap next parameter (inner) |
-| `<leader>A` | Normal | Swap next parameter (outer) |
-| `][` / `]]` | Normal/Visual/Operator | Next function start/end |
-| `[[` / `[]` | Normal/Visual/Operator | Prev function start/end |
-| `]m` / `]M` | Normal/Visual/Operator | Next class start/end |
-| `[m` / `[M` | Normal/Visual/Operator | Prev class start/end |
-| `;` | Normal/Visual/Operator | Repeat last move |
+| `gt` | n | Toggle trouble list |
+| `<leader>lw` | n | Workspace diagnostics |
+| `<leader>lp` | n | Project diagnostics |
+| `<leader>ld` | n | Document diagnostics |
 
-## Debug (DAP)
+### Formatter (conform.nvim)
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `<F6>` | Normal | Run / Continue |
-| `<F7>` | Normal | Terminate |
-| `<F8>` | Normal | Toggle breakpoint |
-| `<F9>` | Normal | Step into |
-| `<F10>` | Normal | Step out |
-| `<F11>` | Normal | Step over |
-| `<leader>db` | Normal | Set conditional breakpoint |
-| `<leader>dc` | Normal | Run to cursor |
-| `<leader>dl` | Normal | Run last |
-| `<leader>do` | Normal | Open REPL |
+| `<A-f>` | n | Toggle format on save |
+| `<A-S-f>` | n | Format buffer manually |
 
-## Tool Runner (Overseer)
+### LSP Navigation (buffer-attached)
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `<leader>or` | Normal | Run task |
-| `<leader>ot` | Normal | Toggle task list |
-| `<leader>oa` | Normal | Quick action |
-| `<leader>oi` | Normal | Info |
+| `K` | n | Hover doc (Lspsaga) |
+| `gd` | n | Peek definition (Lspsaga) |
+| `gD` | n | Goto definition (Lspsaga) |
+| `gC` | n | Goto declaration |
+| `gT` | n | Goto type definition |
+| `gh` | n | Show references (snacks.picker) |
+| `gm` | n | Show implementations (snacks.picker) |
+| `gs` | n | Signature help |
+| `go` | n | Toggle symbol outline (Trouble) |
+| `g[` / `g]` | n | Prev / Next diagnostic (Lspsaga) |
 
-## Code Runner (SnipRun)
-
-| Shortcut | Mode | Description |
-|----------|------|-------------|
-| `<leader>r` | Normal | Run code by file |
-| `<leader>r` | Visual | Run code by range |
-
-## Dial (Increment/Decrement)
-
-| Shortcut | Mode | Description |
-|----------|------|-------------|
-| `<leader>=` | Normal/Visual | Increment |
-| `<leader>-` | Normal/Visual | Decrement |
-
-## Misc
+### LSP Actions (buffer-attached)
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `<leader><leader>x` | Normal | chmod +x current file |
-| `<C-n>` | Normal | Toggle sidebar (edgy) |
-| `<F1>` | Normal | Toggle markview (in-buffer markdown) |
-| `<F12>` | Normal | Toggle markdown preview (browser) |
-| `<A-s>` | Normal | Save file using sudo |
+| `gra` | n/v | Code action (Lspsaga) |
+| `grn` | n | Rename in file (Lspsaga) |
+| `grN` | n | Rename in project (Lspsaga) |
+| `gci` / `gco` | n | Incoming / Outgoing calls (Lspsaga) |
 
-## Package Manager (lazy.nvim)
+### LSP Settings (buffer-attached)
 
 | Shortcut | Mode | Description |
 |----------|------|-------------|
-| `<leader>ph` | Normal | Show lazy.nvim |
-| `<leader>ps` | Normal | Sync |
-| `<leader>pu` | Normal | Update |
-| `<leader>pi` | Normal | Install |
-| `<leader>pl` | Normal | Log |
-| `<leader>pc` | Normal | Check |
-| `<leader>pd` | Normal | Debug |
-| `<leader>pp` | Normal | Profile |
-| `<leader>pr` | Normal | Restore |
-| `<leader>px` | Normal | Clean |
+| `<leader>li` | n | LSP info |
+| `<leader>lr` | n | LSP restart |
+| `<leader>lx` | n | Line diagnostic |
+| `<leader>lv` | n | Toggle virtual lines |
+| `<leader>lh` | n | Toggle inlay hints |
+
+---
+
+## Git (`git.lua`)
+
+Global git keymaps and buffer-attached gitsigns keymaps (`M.gitsigns(bufnr)`).
+
+### Global
+
+| Shortcut | Mode | Description |
+|----------|------|-------------|
+| `<leader>gd` / `<leader>gD` | n | Open / Close diffview |
+| `<leader>gB` | n | Git branches (snacks.picker) |
+| `<leader>gc` | n | Git commits (snacks.picker) |
+| `<leader>gS` | n | Git status (snacks.picker) |
+| `<leader>gl` | n | Search log content (advanced-git-search) |
+| `<leader>gf` | n | Diff current file (advanced-git-search) |
+
+### Gitsigns (buffer-attached)
+
+| Shortcut | Mode | Description |
+|----------|------|-------------|
+| `]g` / `[g` | n | Next / Prev git hunk |
+| `<leader>gs` | n/v | Stage hunk |
+| `<leader>gr` | n/v | Reset hunk |
+| `<leader>gR` | n | Reset buffer |
+| `<leader>gp` | n | Preview hunk |
+| `<leader>gb` | n | Blame line |
+| `ih` | o/x | Select git hunk (text object) |
+
+---
+
+## Fuzzy Finder (`fuzzy.lua`)
+
+All powered by snacks.nvim picker.
+
+| Shortcut | Mode | Description |
+|----------|------|-------------|
+| `<leader>ff` | n | Find files (smart) |
+| `<leader>fb` | n | Find buffers |
+| `<leader>fp` | n | Live grep |
+| `<leader>fs` | v | Grep visual selection |
+| `<leader>fu` | n | Undo history |
+| `<leader>fr` | n | Resume last search |
+
+---
+
+## Terminal (`terminal.lua`)
+
+Terminal management and TUI tool launchers.
+
+| Shortcut | Mode | Description |
+|----------|------|-------------|
+| `<C-\>` | n/i/t | Toggle horizontal terminal |
+| `<A-d>` | n/i/t | Toggle floating terminal |
+| `<Esc><Esc>` | t | Exit terminal mode |
+| `lg` | n | Toggle lazygit |
+| `bt` | n | Toggle btop |
+| `lzd` | n | Toggle lazydocker |
+| `nvsmi` | n | Toggle nvidia-smi |
+| `yz` | n | Toggle yazi |
+
+---
+
+## Tool (`tool.lua`)
+
+Miscellaneous tools: command panel, sidebar, code runner, task runner, markdown.
+
+| Shortcut | Mode | Description |
+|----------|------|-------------|
+| `<C-p>` | n | Command panel |
+| `<C-n>` | n | Toggle sidebar (edgy) |
+| `<leader>r` | n | Run code by file (sniprun) |
+| `<leader>r` | v | Run code by range (sniprun) |
+| `<leader>or` | n | Overseer: run task |
+| `<leader>ot` | n | Overseer: toggle task list |
+| `<leader>oa` | n | Overseer: quick action |
+| `<leader>oi` | n | Overseer: info |
+| `<F1>` | n | Toggle markview (in-buffer markdown) |
+| `<F12>` | n | Toggle markdown preview (browser) |
+
+---
+
+## Debug (`debug.lua`)
+
+All powered by nvim-dap.
+
+| Shortcut | Mode | Description |
+|----------|------|-------------|
+| `<F6>` | n | Run / Continue |
+| `<F7>` | n | Terminate |
+| `<F8>` | n | Toggle breakpoint |
+| `<F9>` | n | Step into |
+| `<F10>` | n | Step out |
+| `<F11>` | n | Step over |
+| `<leader>db` | n | Set conditional breakpoint |
+| `<leader>dc` | n | Run to cursor |
+| `<leader>dl` | n | Run last |
+| `<leader>do` | n | Open REPL |

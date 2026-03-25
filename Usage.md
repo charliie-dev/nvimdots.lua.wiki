@@ -52,7 +52,7 @@ lua/user/
 │   └── *.lua                 # Override plugin configurations
 └── keymap/
     ├── init.lua              # Override keymaps (returns list of {mode, lhs, rhs, opts})
-    └── completion.lua        # Override LSP keymaps (exports M.lsp(buf))
+    └── lsp.lua               # Override LSP keymaps (exports M.lsp(buf))
 ```
 
 #### Example: Override Settings
@@ -101,13 +101,16 @@ return {
 lua/
 ├── core/                 # Core config (init, options, events, settings, pack)
 ├── keymap/               # Keymaps organized by category (native vim.keymap.set)
-│   ├── init.lua          # Package manager keymaps + loads other keymap files
-│   ├── completion.lua    # LSP & formatter keymaps
-│   ├── editor.lua        # Editing, motion, session, diffview, treesitter keymaps
-│   ├── tool.lua          # Picker, terminal, git, DAP, overseer keymaps
-│   ├── ui.lua            # Buffer, window, tab, gitsigns keymaps
-│   ├── lang.lua          # Language-specific keymaps
-│   └── helpers.lua       # Keymap utility functions
+│   ├── init.lua          # Package manager keymaps + requires all categories
+│   ├── viewport.lua      # Buffer, window, tab keymaps
+│   ├── edit.lua           # Editing, motion, text objects, session
+│   ├── lsp.lua            # LSP, trouble, formatter keymaps
+│   ├── git.lua            # Gitsigns, diffview, git picker
+│   ├── fuzzy.lua          # Snacks.nvim picker keymaps
+│   ├── debug.lua          # DAP keymaps
+│   ├── terminal.lua       # Terminal, TUI tools (lazygit, btop, yazi)
+│   ├── tool.lua           # Overseer, sniprun, sidebar, markview
+│   └── helpers.lua        # Keymap utility functions
 └── modules/
     ├── plugins/          # lazy.nvim plugin specs by category
     │   ├── completion.lua
