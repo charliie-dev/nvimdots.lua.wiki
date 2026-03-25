@@ -31,6 +31,8 @@ All plugins are managed by [lazy.nvim](https://github.com/folke/lazy.nvim) with 
 | [LuaSnip](https://github.com/L3MON4D3/LuaSnip) | Snippet engine | dependency of blink.cmp |
 | [friendly-snippets](https://github.com/rafamadriz/friendly-snippets) | Snippet collection | dependency of LuaSnip |
 | [blink-ripgrep.nvim](https://github.com/mikavilpas/blink-ripgrep.nvim) | Ripgrep completion source | dependency of blink.cmp |
+| [blink-cmp-env](https://github.com/bydlw98/blink-cmp-env) | Environment variable completion source | dependency of blink.cmp |
+| [blink-cmp-conventional-commits](https://github.com/disrupted/blink-cmp-conventional-commits) | Conventional commits completion source | dependency of blink.cmp |
 | [colorful-menu.nvim](https://github.com/xzbdmw/colorful-menu.nvim) | Colorized completion menu | dependency of blink.cmp |
 | [schemastore.nvim](https://github.com/b0o/schemastore.nvim) | JSON/YAML schema catalog | dependency |
 | [lazydev.nvim](https://github.com/folke/lazydev.nvim) | Lua dev environment for Neovim | `ft = "lua"` |
@@ -58,6 +60,8 @@ All plugins are managed by [lazy.nvim](https://github.com/folke/lazy.nvim) with 
 | [nvim-ts-autotag](https://github.com/windwp/nvim-ts-autotag) | Auto close/rename HTML tags | dependency |
 | [rainbow-delimiters.nvim](https://github.com/hiphish/rainbow-delimiters.nvim) | Rainbow brackets | dependency |
 | [nvim-treesitter-context](https://github.com/nvim-treesitter/nvim-treesitter-context) | Sticky function context | dependency |
+| [hmts.nvim](https://github.com/calops/hmts.nvim) | Home Manager nix embedded language highlighting | `ft = "nix"` (dependency) |
+| [gh-actions.nvim](https://github.com/Hdoc1509/gh-actions.nvim) | GitHub Actions expression highlighting | dependency |
 | [mini.ai](https://github.com/echasnovski/mini.ai) | Extended text objects | dependency |
 
 ### Tool (`lua/modules/plugins/tool.lua`)
@@ -83,11 +87,12 @@ All plugins are managed by [lazy.nvim](https://github.com/folke/lazy.nvim) with 
 
 | Plugin | Description | Lazy Loading |
 |--------|-------------|--------------|
-| [nvim-bqf](https://github.com/kevinhwang91/nvim-bqf) | Better quickfix (requires fzf) | `ft = "qf"` |
+| [nvim-bqf](https://github.com/kevinhwang91/nvim-bqf) | Better quickfix (requires fzf + quicker.nvim) | `ft = "qf"` |
+| [quicker.nvim](https://github.com/stevearc/quicker.nvim) | Quickfix toggle & context expand/collapse | dependency of nvim-bqf |
 | [go.nvim](https://github.com/ray-x/go.nvim) | Go development (+ guihua.lua) | `ft = {"go", "gomod", "gosum"}` |
 | [bullets.vim](https://github.com/bullets-vim/bullets.vim) | Auto bullets in markdown | `ft = {"markdown", "text", "gitcommit"}` |
 | [markview.nvim](https://github.com/OXY2DEV/markview.nvim) | Markdown rendering in buffer | `ft = {"markdown", "Avante", "codecompanion"}` |
 | [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim) | Markdown preview in browser | `ft = "markdown"` |
 | [vimtex](https://github.com/lervag/vimtex) | LaTeX support | `ft = "tex"` |
 | [python-copy-reference.vim](https://github.com/ranelpadon/python-copy-reference.vim) | Copy Python references | `ft = "python"` |
-| [vim-log-highlighting](https://github.com/mtdl9/vim-log-highlighting) | Log file highlighting | `ft = {"text", "txt", "log"}` |
+| [log-highlight.nvim](https://github.com/fei6409/log-highlight.nvim) | Log file highlighting | `ft = "log"` |

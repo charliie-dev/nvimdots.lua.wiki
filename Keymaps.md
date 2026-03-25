@@ -293,6 +293,10 @@ Miscellaneous tools: command panel, sidebar, code runner, task runner, markdown.
 | `<leader>ot` | n | Overseer: toggle task list |
 | `<leader>oa` | n | Overseer: quick action |
 | `<leader>oi` | n | Overseer: info |
+| `<leader>q` | n | Toggle quickfix (quicker.nvim) |
+| `<leader>Q` | n | Toggle loclist (quicker.nvim) |
+| `<leader>qe` | n | Expand quickfix context |
+| `<leader>qc` | n | Collapse quickfix context |
 | `<F1>` | n | Toggle markview (in-buffer markdown) |
 | `<F12>` | n | Toggle markdown preview (browser) |
 
