@@ -1,82 +1,65 @@
-## TL;DR
-Here's some [bash scripts](https://github.com/CharlesChiuGit/dotfiles/tree/main/install_scripts) I wrote to install all the things you need for this nvim config, including **languages**, **packages**, **cli tools**, etc. 
+## Requirements
 
-For `Ubuntu` users, run the scripts in the following order:
-```sh
-sudo sh apt_install_linux.sh
-bash language_managers_linux.sh
-bash utility_linux.sh
-bash nvim_setup_linux.sh
+- **Neovim** nightly (built from `main` branch recommended)
+- **Git**
+- A [Nerd Font](https://www.nerdfonts.com/) installed and configured in your terminal
+- A terminal emulator with true color and undercurl support (e.g., WezTerm, Kitty, Alacritty, iTerm2)
 
-# If somethings goes wrong with installing PHP
-sudo sh php_compile_fix.sh
-```
+## External Tools
 
-I install most things in `~/tools`, don't forget to add path to your `$PATH` in your `.bashrc`. For example: `export PATH="$PATH:$HOME/tools/nvim/bin"`. Or just copy my [.bashrc](https://github.com/CharlesChiuGit/dotfiles/blob/main/Bash/.bashrc).
+The following CLI tools are used by various plugins and should be available in your `$PATH`:
 
-NOTE: Currently I run nvim on Ubuntu22.04(WSL), if there's any problem with macOS or other linux disros, please file an [issue](https://github.com/CharlesChiuGit/nvimdots/issues) or a [discussion post](https://github.com/CharlesChiuGit/nvimdots/discussions).
+| Tool | Used by | Install |
+|------|---------|---------|
+| [ripgrep](https://github.com/BurntSushi/ripgrep) | snacks.picker, blink-ripgrep, grug-far | `brew install ripgrep` / `cargo install ripgrep` |
+| [fd](https://github.com/sharkdp/fd) | snacks.picker | `brew install fd` / `cargo install fd-find` |
+| [fzf](https://github.com/junegunn/fzf) | nvim-bqf | `brew install fzf` |
+| [delta](https://github.com/dandavison/delta) | advanced-git-search | `brew install git-delta` |
+| [lazygit](https://github.com/jesseduffield/lazygit) | snacks.lazygit | `brew install lazygit` |
+| [yazi](https://github.com/sxyazi/yazi) | yazi.nvim | `brew install yazi` |
+| [btop](https://github.com/aristocratos/btop) | Terminal keymap | `brew install btop` |
+| [lazydocker](https://github.com/jesseduffield/lazydocker) | Terminal keymap | `brew install lazydocker` |
 
-## SSH key configuration for github
+## Build Dependencies
 
-1. [Add your ssh key to github account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account).
-2. Configure your ssh key, add follow content to `~/.ssh/config`
-```
-Host github
-    Hostname github.com
-    User git
-    IdentityFile ~/.ssh/id_rsa.pub # your SSH public key file
-```
+Some plugins require build tools:
 
-
-## Neovim Providers
-
-Python support:
 ```bash
-sudo apt install python3-neovim
-sudo apt install python3-dev python3-pip
-pip3 install pynvim
-pip3 install --upgrade pynvim
+# For LuaSnip jsregexp support
+# Requires make and a C compiler
 ```
 
-Node support:
+## LSP Servers, Formatters, Linters, and DAPs
+
+These are managed by [Mason](https://github.com/mason-org/mason.nvim) and configured in `lua/core/settings.lua`. They will be installed automatically on first launch.
+
+**Default LSP servers:** bashls, clangd, dockerls, gh_actions_ls, gitlab_ci_ls, gopls, html, jsonls, lua_ls, marksman, neocmake, ruff, systemd_lsp, tombi, terraformls, tflint, yamlls, zuban
+
+**External LSPs (not managed by Mason):** nixd, nil_ls
+
+**Default formatters:** clang-format, cmakelang, eslint_d, jq, prettierd, shellharden, stylua
+
+**Default linters:** actionlint, hadolint, shellcheck, systemdlint
+
+**Default DAPs:** codelldb (C/C++/Rust), delve (Go), python (debugpy)
+
+You can customize all of these in `lua/core/settings.lua` or override them in `lua/user/settings.lua`.
+
+## LaTeX Support (Optional)
+
 ```bash
-npm install neovim --location=global
-```
-
-Perl support:
-```bash
-cpanm -n Neovim::Ext
-cpanm -n App::cpanminus
-```
-
-Ruby support
-```bash
-gem install neovim
-```
-## Plugin dependency
-
-##### C/Cpp/Rust debugger
-```sh
-sudo apt install lldb
-```
-
-##### Latex packages
-```sh
+# For vimtex
 sudo apt install latexmk texlive-fonts-extra texlive-fonts-recommended texlive-latex-extra --no-install-recommends
 ```
 
-##### [markdown-preview.nvim](https://github.com/iamcco/markdown-preview.nvim)
-```sh
-npm install tslib --location=gloabal
+## SSH Key Configuration for GitHub
+
+If `settings.use_ssh` is `true`, make sure your SSH key is configured:
+
+1. [Add your SSH key to GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
+2. Add to `~/.ssh/config`:
 ```
-
-##### [sqlite.lua](https://github.com/kkharji/sqlite.lu)
-```sh
-sudo apt install sqlite3 libsqlite3-dev
-luarocks install sqlite
-luarocks install luv
+Host github.com
+    User git
+    IdentityFile ~/.ssh/id_ed25519
 ```
-
-
-
-

@@ -136,7 +136,6 @@ These keymaps are only active in buffers with LSP attached. Defined in `lua/keym
 | `<C-\>` | Normal/Insert/Terminal | Toggle horizontal terminal |
 | `<A-d>` | Normal/Insert/Terminal | Toggle floating terminal |
 | `<Esc><Esc>` | Terminal | Exit terminal mode |
-| `<C-w>h/j/k/l` | Terminal | Focus split from terminal |
 | `bt` | Normal | Toggle btop |
 | `lzd` | Normal | Toggle lazydocker |
 | `nvsmi` | Normal | Toggle nvidia-smi |
@@ -166,7 +165,7 @@ These keymaps are only active in buffers with LSP attached. Defined in `lua/keym
 | `S` | Normal/Visual/Operator | Flash treesitter |
 | `r` | Operator | Flash remote |
 | `R` | Operator/Visual | Flash treesitter search |
-| `<C-s>` | Command | Toggle Flash in search |
+| `<C-s>` | Command | Toggle Flash in command-line search |
 
 ## Treesitter Text Objects
 
@@ -174,7 +173,8 @@ These keymaps are only active in buffers with LSP attached. Defined in `lua/keym
 |----------|------|-------------|
 | `af` / `if` | Visual/Operator | Select function outer/inner |
 | `ac` / `ic` | Visual/Operator | Select class outer/inner |
-| `<leader>a` / `<leader>A` | Normal | Swap next parameter inner/outer |
+| `<leader>a` | Normal | Swap next parameter (inner) |
+| `<leader>A` | Normal | Swap next parameter (outer) |
 | `][` / `]]` | Normal/Visual/Operator | Next function start/end |
 | `[[` / `[]` | Normal/Visual/Operator | Prev function start/end |
 | `]m` / `]M` | Normal/Visual/Operator | Next class start/end |
