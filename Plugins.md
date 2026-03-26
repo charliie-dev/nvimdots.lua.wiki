@@ -82,6 +82,7 @@ All plugins are managed by [lazy.nvim](https://github.com/folke/lazy.nvim) with 
 | [mason-nvim-dap.nvim](https://github.com/jay-babu/mason-nvim-dap.nvim) | Bridge Mason ↔ DAP | dependency |
 | [nvim-dap-ui](https://github.com/rcarriga/nvim-dap-ui) | DAP UI | dependency |
 | [nvim-nio](https://github.com/nvim-neotest/nvim-nio) | Async IO library | dependency of nvim-dap-ui |
+| [sops.nvim](https://github.com/trixnz/sops.nvim) | Transparent SOPS file encrypt/decrypt | `lazy = false` |
 
 ### Lang (`lua/modules/plugins/lang.lua`)
 
