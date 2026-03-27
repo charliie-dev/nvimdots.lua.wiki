@@ -1,7 +1,7 @@
 ## Installation
 
 ```bash
-git clone https://github.com/CharlesChiuGit/nvimdots.git ~/.config/nvim
+git clone https://github.com/charliie-dev/nvimdots.lua.git ~/.config/nvim
 nvim
 ```
 
