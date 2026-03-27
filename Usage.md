@@ -97,7 +97,7 @@ return {
 
 ### Directory Structure
 
-```
+```txt
 lua/
 ├── core/                 # Core config (init, options, events, settings, pack)
 ├── keymap/               # Keymaps organized by category (native vim.keymap.set)

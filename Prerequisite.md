@@ -33,13 +33,13 @@ Some plugins require build tools:
 
 These are managed by [Mason](https://github.com/mason-org/mason.nvim) and configured in `lua/core/settings.lua`. They will be installed automatically on first launch.
 
-**Default LSP servers:** bashls, clangd, dockerls, gh_actions_ls, gitlab_ci_ls, gopls, html, jsonls, lua_ls, marksman, neocmake, ruff, systemd_lsp, tombi, terraformls, tflint, yamlls, zuban
+**Default LSP servers:** bashls, clangd, dockerls, gh_actions_ls, gitlab_ci_ls, gopls, harper_ls, html, jsonls, lua_ls, marksman, neocmake, ruff, systemd_lsp, tombi, terraformls, tflint, yamlls, zuban
 
 **External LSPs (not managed by Mason):** nixd, nil_ls
 
-**Default formatters:** clang-format, cmakelang, eslint_d, jq, prettierd, shellharden, stylua
+**Default formatters:** clang-format, cmakelang, fixjson, mdsf, prettierd, shellharden, stylua
 
-**Default linters:** actionlint, hadolint, shellcheck, systemdlint
+**Default linters:** actionlint, hadolint, markdownlint-cli2, oxlint, shellcheck, systemdlint
 
 **Default DAPs:** codelldb (C/C++/Rust), delve (Go), python (debugpy)
 
@@ -58,7 +58,7 @@ If `settings.use_ssh` is `true`, make sure your SSH key is configured:
 
 1. [Add your SSH key to GitHub](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
 2. Add to `~/.ssh/config`:
-```
+```ssh_config
 Host github.com
     User git
     IdentityFile ~/.ssh/id_ed25519
